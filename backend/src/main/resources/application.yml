@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: chat-service
+  #设定模型为OpenAI
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:your-api-key-here} # 请替换为真实的 API Key
+      base-url: http://127.0.0.1:8317 # 如果有代理或者其他兼容OpenAI的API，可以修改这里
+      chat:
+        options:
+          model: gpt-5 # 可以改成你想用的模型名称
+          temperature: 0.7
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/test
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your-password-here}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    #配置日志输出的级别
+    org.springframework.ai.chat.client.advisor: debug
+    com.example.springai: debug
